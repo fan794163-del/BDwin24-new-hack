@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>MR,TRADER VIP HACK</title>
+<style>
+  * {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0b1410;
+  }
+  .game-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 1;
+  }
+  
+  /* মূল প্যানেল ডিজাইন */
+  .neon-panel {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    width: 260px;
+    background: #020d08;
+    border: 2px solid #00ff66;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4), inset 0 0 10px rgba(0, 255, 102, 0.2);
+    color: #00ff66;
+    text-align: center;
+    z-index: 2147483647;
+    touch-action: none;
+    transition: all 0.3s ease;
+  }
+
+  /* গোল বল মোড অ্যানিমেশন ও স্টাইল */
+  .neon-panel.ball-mode {
+    width: 75px !important;
+    height: 75px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden;
+    animation: rgbGlow 2s infinite linear;
+    cursor: pointer;
+  }
+  .neon-panel.ball-mode .panel-content {
+    display: none !important;
+  }
+  .ball-text {
+    display: none;
+    font-size: 9px;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.1;
+    text-shadow: 0 0 4px #00ff66;
+    padding: 5px;
+  }
+  .neon-panel.ball-mode .ball-text {
+    display: block !important;
+  }
+
+  @keyframes rgbGlow {
+    0% { box-shadow: 0 0 10px #ff1e4d, inset 0 0 10px #ff1e4d; border-color: #ff1e4d; }
+    33% { box-shadow: 0 0 15px #00ff66, inset 0 0 15px #00ff66; border-color: #00ff66; }
+    66% { box-shadow: 0 0 15px #00b4d8, inset 0 0 15px #00b4d8; border-color: #00b4d8; }
+    100% { box-shadow: 0 0 10px #ff1e4d, inset 0 0 10px #ff1e4d; border-color: #ff1e4d; }
+  }
+
+  .panel-header {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 6px rgba(0, 255, 102, 0.8);
+  }
+  .panel-sub-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    border-bottom: 1px dashed #00ff6655;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  .live-dot {
+    height: 6px;
+    width: 6px;
+    background-color: #00ff66;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 5px #00ff66;
+    margin-right: 3px;
+  }
+  .display-box {
+    background: #041c10;
+    border: 1px solid #00ff6666;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .big-text {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #00ff66;
+    margin: 0;
+  }
+  
+  /* পাসওয়ার্ড ইনপুট স্টাইল */
+  .pass-input {
+    width: 100%;
+    background: #020d08;
+    border: 1px solid #00ff66;
+    border-radius: 4px;
+    color: #00ff66;
+    padding: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-family: inherit;
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .pass-input::placeholder {
+    color: #00ff6666;
+  }
+
+  .info-section {
+    font-size: 10px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+  }
+  .period-no {
+    font-weight: bold;
+  }
+  .time-left {
+    color: #00ff66;
+    font-weight: bold;
+  }
+  .panel-footer {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    flex: 1;
+    padding: 6px 0;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 1px;
+    transition: 0.2s;
+  }
+  .btn-info {
+    background: transparent;
+    border: 1.2px solid #00ff66;
+    color: #00ff66;
+    box-shadow: 0 0 4px rgba(0, 255, 102, 0.3);
+  }
+  .btn-hide {
+    background: #111;
+    border: 1.2px solid #333;
+    color: #aaa;
+  }
+  .btn-login {
+    background: #00ff66;
+    border: 1.2px solid #00ff66;
+    color: #020d08;
+    width: 100%;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<iframe class="game-frame" src="https://21bdwin24.com/register?inviteCode=N7KJSSN&from=web" title="Game"></iframe>
+
+<div class="neon-panel" id="mainPanel" onclick="handlePanelClick(event)">
+    <div class="ball-text">OPEN<br>HACK</div>
+    
+    <div class="panel-content">
+        <div class="panel-header">『 MR,TRADER VIP HACK 』</div>
+        
+        <div class="panel-sub-header">
+            <span><span class="live-dot"></span>LIVE</span>
+            <span>MOD : ON</span>
+            <span id="pingText">PING : 100MS</span>
+        </div>
+
+        <!-- সিগন্যাল বা পাসওয়ার্ড বক্স -->
+        <div class="display-box" id="contentBox">
+            <div id="loginSection">
+                <input type="password" id="vipPassword" class="pass-input" placeholder="ENTER PASSWORD">
+                <button class="btn btn-login" onclick="verifyPassword(event)">LOGIN</button>
+            </div>
+            <div id="signalSection" style="display: none;">
+                <h1 class="big-text" id="signalText">WAIT...</h1>
+            </div>
+        </div>
+
+        <div class="info-section" id="infoSection" style="display: none;">
+            <div class="period-no">PERIOD : <span id="periodId">---</span></div>
+            <div class="time-left">TIME LEFT : <span id="timerSec">30</span>S</div>
+        </div>
+
+        <div class="panel-footer">
+            <button class="btn btn-info" id="refreshBtn" onclick="runRuleEngine(); event.stopPropagation();" style="display:none;">REFRESH</button>
+            <button class="btn btn-hide" onclick="toggleHide(event)">HIDE</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let isBallMode = false;
+let isUnlocked = false;
+
+// পাসওয়ার্ড চেক করার ফাংশন
+function verifyPassword(e) {
+    if(e) e.stopPropagation();
+    let enteredPass = document.getElementById('vipPassword').value;
+    
+    if (enteredPass === "1576MRVIP") {
+        isUnlocked = true;
+        document.getElementById('loginSection').style.display = 'none';
+        document.getElementById('signalSection').style.display = 'block';
+        document.getElementById('infoSection').style.display = 'block';
+        document.getElementById('refreshBtn').style.display = 'block';
+        runRuleEngine();
+    } else {
+        alert("ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।");
+    }
+}
+
+// হাইড বা আনহাইড লজিক
+function toggleHide(e) {
+    if(e) e.stopPropagation();
+    const panel = document.getElementById('mainPanel');
+    isBallMode = !isBallMode;
+    
+    if (isBallMode) {
+        panel.classList.add('ball-mode');
+    } else {
+        panel.classList.remove('ball-mode');
+    }
+}
+
+function handlePanelClick(e) {
+    if (isBallMode) {
+        toggleHide(e);
+    }
+}
+
+// প্যানেল ড্র্যাগ সিস্টেম
+const panel = document.getElementById('mainPanel');
+let isDragging = false, startX, startY, initialLeft, initialTop;
+
+panel.addEventListener('mousedown', (e) => {
+    if(e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    initialLeft = panel.offsetLeft;
+    initialTop = panel.offsetTop;
+});
+
+panel.addEventListener('touchstart', (e) => {
+    if(e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    initialLeft = panel.offsetLeft;
+    initialTop = panel.offsetTop;
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    panel.style.left = (initialLeft + (e.clientX - startX)) + 'px';
+    panel.style.top = (initialTop + (e.clientY - startY)) + 'px';
+    panel.style.right = 'auto';
+});
+
+document.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    panel.style.left = (initialLeft + (e.touches[0].clientX - startX)) + 'px';
+    panel.style.top = (initialTop + (e.touches[0].clientY - startY)) + 'px';
+    panel.style.right = 'auto';
+});
+
+document.addEventListener('mouseup', () => { isDragging = false; });
+document.addEventListener('touchend', () => { isDragging = false; });
+
+// ================= 0-9 FULL RULE ENGINE =================
+function calculateByRules(historyList) {
+    if (!historyList || historyList.length < 2) return "BIG";
+    
+    let latestNum = parseInt(historyList[0].number !== undefined ? historyList[0].number : historyList[0].value);
+    let prevNum = parseInt(historyList[1].number !== undefined ? historyList[1].number : historyList[1].value);
+    let beforePrevNum = historyList.length > 2 ? parseInt(historyList[2].number !== undefined ? historyList[2].number : historyList[2].value) : latestNum;
+
+    let signal = "BIG";
+
+    if (latestNum === 0) {
+        if ([0, 1, 2].includes(prevNum)) signal = "SMALL";
+        else if ([3, 4].includes(prevNum)) signal = "BIG";
+        else if ([7, 9, 6].includes(prevNum)) signal = "SMALL";
+        else if ([5, 8].includes(prevNum)) signal = "BIG";
+        else signal = "BIG";
+    }
+    else if (latestNum === 1) {
+        if ([6, 7, 9].includes(prevNum)) signal = "SMALL";
+        else if ([5, 8].includes(prevNum)) signal = "BIG";
+        else if ([0, 1, 3, 4].includes(prevNum)) {
+            signal = [0, 1, 3, 4].includes(beforePrevNum) ? "SMALL" : "BIG";
+        }
+        else if (prevNum === 2) signal = "SMALL";
+        else signal = "BIG";
+    }
+    else if (latestNum === 2) {
+        if ([2, 1, 0].includes(prevNum)) signal = "SMALL";
+        else if ([3, 4].includes(prevNum)) signal = "BIG";
+        else if ([6, 8, 5].includes(prevNum)) signal = "BIG";
+        else if ([9, 7].includes(prevNum)) signal = "SMALL";
+        else signal = "SMALL";
+    }
+    else if (latestNum === 3) {
+        if ([0, 1, 2, 4].includes(prevNum)) signal = "SMALL";
+        else if (prevNum === 3 && beforePrevNum === 3) signal = "BIG";
+        else if (prevNum === 3) signal = "SMALL";
+        else if ([7, 9].includes(prevNum)) signal = "SMALL";
+        else if ([5, 6, 8].includes(prevNum)) signal = "BIG";
+        else signal = "BIG";
+    }
+    else if (latestNum === 4) {
+        if ([4, 2, 1, 3].includes(prevNum)) signal = "SMALL";
+        else if (prevNum === 0) signal = "BIG";
+        else if ([6, 8, 5].includes(prevNum)) signal = "BIG";
+        else if ([7, 9].includes(prevNum)) signal = "SMALL";
+        else signal = "BIG";
+    }
+    else if (latestNum === 5) {
+        if ([5, 6, 8].includes(prevNum)) signal = "BIG";
+        else if ([7, 9].includes(prevNum)) signal = "SMALL";
+        else if ([0, 4, 2].includes(prevNum)) signal = "BIG";
+        else if ([1, 3].includes(prevNum)) signal = "SMALL";
+        else signal = "SMALL";
+    }
+    else if (latestNum === 6) {
+        if ([6, 8, 7].includes(prevNum)) signal = "BIG";
+        else if ([5, 9].includes(prevNum)) signal = "SMALL";
+        else if ([0, 2, 4].includes(prevNum)) signal = "BIG";
+        else if ([1, 3].includes(prevNum)) signal = "SMALL";
+        else signal = "SMALL";
+    }
+    else if (latestNum === 7) {
+        if ([7, 8, 9].includes(prevNum)) signal = "BIG";
+        else if ([5, 6].includes(prevNum)) signal = "SMALL";
+        else if ([0, 1, 2, 3].includes(prevNum)) signal = "BIG";
+        else if (prevNum === 4) signal = "SMALL";
+        else signal = "SMALL";
+    }
+    else if (latestNum === 8) {
+        if ([0, 1, 3].includes(prevNum)) signal = "BIG";
+        else if ([2, 4].includes(prevNum)) signal = "SMALL";
+        else if ([8, 9, 7].includes(prevNum)) signal = "BIG";
+        else if ([6, 5].includes(prevNum)) signal = "SMALL";
+        else signal = "BIG";
+    }
+    else if (latestNum === 9) {
+        if ([9, 8, 7].includes(prevNum)) signal = "BIG";
+        else if ([5, 6].includes(prevNum)) signal = "SMALL";
+        else if ([0, 1, 2, 3].includes(prevNum)) signal = "BIG";
+        else if (prevNum === 4) signal = "SMALL";
+        else signal = "SMALL";
+    }
+
+    return signal;
+}
+
+const apiBaseUrl = "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?pageNo=1&pageSize=10";
+
+async function runRuleEngine() {
+    if (!isUnlocked) return;
+    try {
+        let response = await fetch(apiBaseUrl);
+        let json = await response.json();
+        let historyList = json?.data?.list || json?.data;
+        
+        if (historyList && historyList.length > 0) {
+            let latestObj = historyList[0];
+            let currentIssue = latestObj.issueNumber || latestObj.period || "";
+            let nextIssue = currentIssue ? (BigInt(currentIssue) + 1n).toString() : "---";
+            document.getElementById('periodId').innerText = nextIssue;
+
+            let signal = calculateByRules(historyList);
+
+            document.getElementById('signalText').innerText = signal;
+            document.getElementById('signalText').style.color = (signal === "BIG") ? "#00ff66" : "#00ffaa";
+        }
+    } catch(e) {
+        console.log("API Error: ", e);
+    }
+}
+
+// ৩০ সেকেন্ডের টাইমার লুপ
+setInterval(() => {
+    let now = new Date();
+    let sec = 30 - (now.getSeconds() % 30);
+    document.getElementById('timerSec').innerText = sec;
+    
+    if(sec === 30 || sec === 1) {
+        runRuleEngine();
+    }
+}, 1000);
+</script>
+
+</body>
+              </html>
